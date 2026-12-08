@@ -24,6 +24,20 @@ ${section('Vaši zahtevi i prava', `<p>Za pitanja o obradi i zahteve za pristup,
 ${section('Izmene ove politike', `<p>Na ovoj stranici objavljujemo važeću verziju politike i datum njenog ažuriranja. Za objašnjenje bilo kog dela možete nam se obratiti preko <a href="/kontakt/">kontakt stranice</a>.</p>`)}`;
 }
 
+function termsContent(page) {
+  const date = new Intl.DateTimeFormat('sr-Latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(page.updatedAt));
+  return `<p class="info-updated">Poslednje ažuriranje: <time datetime="${esc(page.updatedAt)}">${esc(date)}</time></p>
+${section('Prihvatanje uslova', `<p>Korišćenjem sajta <strong>napravipozivnicu.com</strong> prihvatate ove uslove. Ako se ne slažete sa njima, nemojte koristiti sajt. O tome kako obrađujemo podatke pišemo u <a href="/politika-privatnosti/">Politici privatnosti</a>.</p>`)}
+${section('Šta sajt nudi', `<p>Napravi pozivnicu je besplatan online alat za izradu pozivnica. Birate gotov dizajn, unosite tekst i preuzimate PNG ili PDF. Alat radi u vašem pregledaču i ne zahteva registraciju.</p><p>Sajt možemo da menjamo, dopunjujemo ili privremeno obustavimo pojedine delove bez najave, na primer zbog održavanja ili izmene ponude dizajna.</p>`)}
+${section('Vaš sadržaj i odgovornost', `<p>Sadržaj pozivnice (imena, datumi, adrese, poruke i fotografije) unosite vi i vi odgovarate za njega. Pre preuzimanja i slanja proverite da li su podaci tačni, naročito datum, vreme i adresa.</p><p>Fotografije i podatke drugih osoba, pogotovo dece, koristite samo uz njihovo odobrenje, odnosno odobrenje roditelja ili staratelja. Ne koristite alat za sadržaj koji je nezakonit, uvredljiv, obmanjujući ili krši tuđa prava.</p>`)}
+${section('Dizajni i autorska prava', `<p>Dizajni, ilustracije, tekstovi vodiča i ostali sadržaj sajta zaštićeni su autorskim pravom. Pozivnice koje napravite i preuzmete možete slobodno koristiti za svoju proslavu: slanje gostima, štampanje i deljenje.</p><p>Nije dozvoljeno da dizajne ili ilustracije preuzimate u celini, prodajete, objavljujete kao sopstvene ili ih koristite u drugim alatima i bazama šablona. Nije dozvoljeno ni automatsko masovno preuzimanje sadržaja sajta.</p>`)}
+${section('Štampa i kvalitet', `<p>PNG i PDF su pripremljeni za štampu u navedenim dimenzijama. Izgled štampane pozivnice zavisi od štampača, papira i podešavanja, pa preporučujemo probni otisak. Za profesionalnu štampu proverite zahteve štamparije.</p>`)}
+${section('Bez garancije', `<p>Sajt i alat se pružaju „kakvi jesu“. Trudimo se da radi ispravno i bez grešaka, ali ne garantujemo da će biti dostupan bez prekida niti da će svaki dizajn izgledati isto na svakom uređaju. U meri u kojoj to zakon dozvoljava, ne odgovaramo za štetu nastalu zbog nedostupnosti sajta, greške u tekstu koji ste uneli ili načina na koji ste koristili preuzetu pozivnicu.</p>`)}
+${section('Oglasi i spoljašnji linkovi', `<p>Sajt može da prikazuje oglase i da sadrži linkove ka spoljašnjim sajtovima. Za sadržaj i politike tih sajtova ne odgovaramo. Više o oglasima i kolačićima pročitajte u <a href="/politika-privatnosti/">Politici privatnosti</a>.</p>`)}
+${section('Izmene uslova i primenljivo pravo', `<p>Uslove možemo da menjamo. Važeća verzija je uvek na ovoj stranici, sa datumom poslednjeg ažuriranja. Na ove uslove primenjuje se pravo Republike Srbije.</p>`)}
+${section('Kontakt', `<p>Za pitanja o uslovima ili prijavu povrede prava pišite na ${emailLink()} ili pogledajte <a href="/kontakt/">stranicu za kontakt</a>.</p>`)}`;
+}
+
 function aboutContent() {
   return `${section('Šta je Napravi pozivnicu', `<p><strong>Napravi pozivnicu</strong> je besplatan online alat na srpskom jeziku. Na telefonu ili računaru birate gotov dizajn i unosite podatke o svojoj proslavi.</p><p>Gotovu pozivnicu preuzimate bez registracije, plaćanja i vodenog žiga.</p>`)}
 ${section('Za koje proslave postoje pozivnice', `<p>Šabloni su raspoređeni po povodima, kako biste lakše pronašli stil koji vam odgovara.</p><ul class="info-occasions">${categories.filter(category => category.id !== 'all').map(category => `<li><a href="${categoryPath(category.id)}">${esc(category.label)} ${icon('arrow')}</a></li>`).join('')}</ul>`)}
@@ -45,6 +59,6 @@ ${section('Privatnost i sadržaj', `<p>Na istu adresu možete poslati pitanje il
 }
 
 export function renderInfoPage(page) {
-  const content = page.id === 'privacy' ? privacyContent(page) : page.id === 'about' ? aboutContent() : contactContent();
+  const content = page.id === 'privacy' ? privacyContent(page) : page.id === 'terms' ? termsContent(page) : page.id === 'about' ? aboutContent() : contactContent();
   return `${siteHeader()}<main class="info-page container" id="main-content"><nav class="breadcrumbs" aria-label="Putanja"><a href="/">Početna</a> / <span>${esc(page.title)}</span></nav><header class="info-intro"><div class="eyebrow">NAPRAVI POZIVNICU</div><h1>${esc(page.title)}</h1><p>${esc(page.lead)}</p></header><nav class="info-nav" aria-label="O sajtu i privatnost">${INFO_PAGES.map(item => `<a href="${item.path}" ${item.id === page.id ? 'aria-current="page"' : ''}>${esc(item.title)}</a>`).join('')}</nav><article class="info-body" aria-label="${esc(page.title)}">${content}</article></main>${siteFooter(page.id, undefined, true)}`;
 }

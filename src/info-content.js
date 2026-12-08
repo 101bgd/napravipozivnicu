@@ -20,6 +20,15 @@ export const INFO_PAGES = [
     "lead": "Alat za samostalnu izradu pozivnica, od izbora dizajna do preuzimanja gotove slike ili PDF-a."
   },
   {
+    "id": "terms",
+    "path": "/uslovi-koriscenja/",
+    "title": "Uslovi korišćenja",
+    "schemaType": "WebPage",
+    "updatedAt": "2026-12-09",
+    "description": "Pravila korišćenja sajta Napravi pozivnicu: šta je dozvoljeno, ko odgovara za sadržaj pozivnice, kako se koriste dizajni i šta sajt ne garantuje.",
+    "lead": "Kratka i jasna pravila za korišćenje alata, dizajna i preuzetih pozivnica."
+  },
+  {
     "id": "contact",
     "path": "/kontakt/",
     "title": "Kontakt",
