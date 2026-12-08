@@ -1,3 +1,4 @@
+import { hasTemplateContent } from '../src/template-usage.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -37,7 +38,8 @@ try{
     const html=await response.text();htmlPages.set(path,html);checkTags(html,path);
     assert.equal((html.match(/<h1\b/g)||[]).length,1,path);assert.equal(count(html,'rel="canonical"'),1,path);
     assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`),path);
-    assert.doesNotMatch(html,/<meta[^>]+name="robots"[^>]+noindex/i,path);
+    const tpl=publicTemplates.find(t=>`/pozivnice/${t.slug||t.id}/`===path),shouldNoindex=Boolean(tpl)&&!hasTemplateContent(tpl);
+    assert.equal(/<meta[^>]+name="robots"[^>]+noindex/i.test(html),shouldNoindex,`${path}: noindex only for designs without their own content`);
     for(const info of INFO_PAGES)assert.ok(html.includes(`href="${info.path}"`),`${path}: footer includes ${info.path}`);
     for(const match of html.matchAll(/<a\b[^>]*href="(\/[^" ]*)"/g))links.add(new URL(match[1].replaceAll('&amp;','&'),origin).pathname);
     for(const match of html.matchAll(/<img\b[^>]*src="(\/[^" ]*)"/g))images.add(match[1]);
@@ -46,7 +48,7 @@ try{
   }
   for(const path of links){assert.ok(htmlPages.has(path),`Unlisted internal page ${path}`);}
   for(const path of images){const r=await worker(path,{method:'HEAD'});assert.equal(r.status,200,path);assert.match(r.headers.get('Content-Type'),/^image\//);await r.arrayBuffer();}
-  const sitemap=await (await worker('/sitemap.xml')).text();const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,paths.length);for(const path of paths)assert.ok(urls.includes(`${origin}${path}`));
+  const sitemap=await (await worker('/sitemap.xml')).text();const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);const listed=paths.filter(path=>{const t=publicTemplates.find(x=>`/pozivnice/${x.slug||x.id}/`===path);return !t||hasTemplateContent(t)});assert.equal(urls.length,listed.length);for(const path of listed)assert.ok(urls.includes(`${origin}${path}`));
   const robots=await (await worker('/robots.txt')).text();assert.match(robots,/Allow: \/\n/);assert.doesNotMatch(robots,/Disallow: \/\n/);assert.match(robots,/Disallow: \/admin\//);assert.match(robots,/Sitemap: https:\/\/napravipozivnicu.com\/sitemap.xml/);
   assert.equal(await (await worker('/ads.txt')).text(),'google.com, pub-6151181163851577, DIRECT, f08c47fec0942fa0\n');
   assert.ok(htmlPages.get('/kontakt/').includes('mailto:kontakt@napravipozivnicu.com'));
