@@ -158,4 +158,8 @@ export const TEMPLATE_USAGE = {
     example: 'Naša porodica je porasla za jednog malog pingvina!\nPozivamo vas da upoznate [ime].\n\n[datum] u [vreme]\n[mesto i adresa]\n\nJavite do [rok] da li dolazite.\n[imena roditelja]'
   }
 };
-export const hasTemplateContent = template => Boolean(template && TEMPLATE_USAGE[template.id]);
+// Designs managed in the admin panel get a generated id but keep a stable slug, so the text is also found by slug.
+TEMPLATE_USAGE['besplatna-pozivnica-za-prvi-rodjendan-labudic-masna'] = TEMPLATE_USAGE['labudicev-prvi-ples'];
+TEMPLATE_USAGE['besplatna-pozivnica-za-1-rodjendan-jedrilica-kit'] = TEMPLATE_USAGE['prva-morska-plovidba'];
+export const usageFor = template => template ? TEMPLATE_USAGE[template.id] || TEMPLATE_USAGE[template.slug] : undefined;
+export const hasTemplateContent = template => Boolean(usageFor(template));
