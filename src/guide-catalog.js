@@ -85,6 +85,64 @@ export const GUIDES = [
     "publishedAt": "2026-10-21T00:00:00Z",
     "updatedAt": "2026-11-04T00:00:00Z",
     "editorialSummary": "Prava veličina na papiru, dve pozivnice na A4 i provera pre štampanja."
+  },
+  {
+    "id": "wedding-text",
+    "path": "/vodici/tekstovi-za-pozivnice-za-vencanje/",
+    "title": "Tekstovi za pozivnice za venčanje",
+    "seoTitle": "Tekstovi za pozivnice za venčanje — svečani i opušteni primeri",
+    "description": "Šta napisati na pozivnici za venčanje: podaci koji moraju da stoje, svečani i opušteni tekstovi za kopiranje i provera pre slanja.",
+    "lead": "Izaberi svečan poziv od mladenaca ili od porodica, ili kratku i toplu poruku. Ispod su saveti koje podatke ne smeš da izostaviš.",
+    "summary": "Koje podatke ima pozivnica za venčanje i četiri teksta za kopiranje.",
+    "label": "PRIMERI TEKSTA ZA VENČANJE",
+    "icon": "heart",
+    "theme": "blue",
+    "categories": [
+      "wedding"
+    ],
+    "createHref": "/pozivnice-za-vencanje/",
+    "createLabel": "Izaberi pozivnicu za venčanje",
+    "publishedAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z",
+    "editorialSummary": "Koje podatke ima pozivnica za venčanje i četiri teksta za kopiranje."
+  },
+  {
+    "id": "eighteen-text",
+    "path": "/vodici/tekstovi-za-pozivnice-za-18-rodjendan/",
+    "title": "Tekstovi za pozivnice za 18. rođendan",
+    "seoTitle": "Tekstovi za pozivnice za 18. rođendan — 6 primera",
+    "description": "Šest tekstova za pozivnice za 18. rođendan: za žurku, svečanu večeru i poziv od roditelja, uz savete o tonu i detaljima.",
+    "lead": "Odaberi ton koji odgovara tvom slavlju i kopiraj primer. Na kraju je lista detalja koje gosti obično zaborave da pitaju.",
+    "summary": "Šest primera za žurku ili večeru i lista detalja za goste.",
+    "label": "PRIMERI TEKSTA ZA 18. ROĐENDAN",
+    "icon": "sparkles",
+    "theme": "lavender",
+    "categories": [
+      "eighteen"
+    ],
+    "createHref": "/pozivnice-za-18-rodjendan/",
+    "createLabel": "Izaberi pozivnicu za 18. rođendan",
+    "publishedAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z",
+    "editorialSummary": "Šest primera za žurku ili večeru i lista detalja za goste."
+  },
+  {
+    "id": "rsvp",
+    "path": "/vodici/kako-traziti-potvrdu-dolaska-na-pozivnici/",
+    "title": "Kako tražiti potvrdu dolaska",
+    "seoTitle": "Kako tražiti potvrdu dolaska na pozivnici — kada slati i šta napisati",
+    "description": "Koliko ranije poslati pozivnicu, kako napisati zahtev za potvrdu dolaska i kako pratiti odgovore gostiju za rođendan, krštenje ili venčanje.",
+    "lead": "Pozivnica je tek početak. Pogledaj kada je poslati, kako da jasno tražiš odgovor i kako da pratiš ko dolazi.",
+    "summary": "Kada slati pozivnicu, kako tražiti odgovor i voditi spisak gostiju.",
+    "label": "POTVRDA DOLASKA",
+    "icon": "calendar",
+    "theme": "sage",
+    "categories": [],
+    "createHref": "/pozivnice/",
+    "createLabel": "Napravi pozivnicu",
+    "publishedAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z",
+    "editorialSummary": "Kada slati pozivnicu, kako tražiti odgovor i voditi spisak gostiju."
   }
 ];
 export const guidePageFromPath = path => [GUIDE_HUB, ...GUIDES].find(page => page.path === `${path.replace(/\/$/, '')}/`);
