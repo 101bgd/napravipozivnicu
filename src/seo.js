@@ -10,7 +10,7 @@ import { guidePageMeta } from './guide-seo.js';
 import { renderGuideSection } from './guide-links.js';
 import { templateImageAlt, IMAGE_METADATA_UPDATED_AT } from './image-metadata.js';
 import { templateTitle, TITLE_METADATA_UPDATED_AT } from './template-titles.js';
-import { TEMPLATE_USAGE, hasTemplateContent } from './template-usage.js';
+import { usageFor, hasTemplateContent } from './template-usage.js';
 export const safeJson = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 export function pageMeta({ category = 'all', template = null, infoPage = null, guidePage = null, catalog = [], siteUrl = SITE_URL, view = 'landing' } = {}) {
   if (guidePage) return guidePageMeta(guidePage, siteUrl);
@@ -62,7 +62,7 @@ export function renderDocument(baseHtml, content, meta) {
 }
 export function catalogData(catalog, category = 'all', pageType = 'catalog') { return `<script id="catalog-data" type="application/json">${safeJson({ templates: catalog, category, pageType })}</script>`; }
 function renderTemplateUsage(template) {
-  const usage = TEMPLATE_USAGE[template.id];
+  const usage = usageFor(template);
   if (!usage) return '';
   return `<h2>Za koga je ova pozivnica</h2><p>${esc(usage.intro)}</p><h2>Kako da prilagodiš tekst</h2><p>${esc(usage.tips)}</p><h2>Primer teksta za ovu pozivnicu</h2><blockquote class="template-example">${esc(usage.example)}</blockquote>`;
 }
