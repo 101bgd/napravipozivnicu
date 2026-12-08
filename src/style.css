@@ -57,3 +57,5 @@
 @media(max-width:600px){.landing .hero h1{font-size:clamp(32px,9vw,48px)}}
 @media(max-width:900px){.landing .home-occasions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.landing .home-occasions{grid-template-columns:1fr}}
+
+.template-detail h2{font-size:21px;line-height:1.3;margin:28px 0 8px}.template-example{margin:12px 0 18px;padding:18px 20px;border-left:3px solid #c4ab76;border-radius:0 12px 12px 0;background:#f6f7fb;color:#344458;font-size:15px;line-height:1.8;white-space:pre-line}
