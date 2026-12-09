@@ -1,4 +1,7 @@
 // Original editorial text, written per design. HTML is built by renderTemplateUsage; nothing here comes from visitors.
+import { USAGE_FIRST_BABY } from './template-usage-first-baby.js';
+import { USAGE_BIRTHDAY_18 } from './template-usage-birthday-18.js';
+import { USAGE_WEDDING_BAPTISM } from './template-usage-wedding-baptism.js';
 // A design with an entry here has its own page content and is listed in search results and the sitemap.
 export const TEMPLATE_USAGE = {
   // ---- 1. rođendan
@@ -158,6 +161,7 @@ export const TEMPLATE_USAGE = {
     example: 'Naša porodica je porasla za jednog malog pingvina!\nPozivamo vas da upoznate [ime].\n\n[datum] u [vreme]\n[mesto i adresa]\n\nJavite do [rok] da li dolazite.\n[imena roditelja]'
   }
 };
+Object.assign(TEMPLATE_USAGE, USAGE_FIRST_BABY, USAGE_BIRTHDAY_18, USAGE_WEDDING_BAPTISM);
 // Designs managed in the admin panel get a generated id but keep a stable slug, so the text is also found by slug.
 TEMPLATE_USAGE['besplatna-pozivnica-za-prvi-rodjendan-labudic-masna'] = TEMPLATE_USAGE['labudicev-prvi-ples'];
 TEMPLATE_USAGE['besplatna-pozivnica-za-1-rodjendan-jedrilica-kit'] = TEMPLATE_USAGE['prva-morska-plovidba'];
